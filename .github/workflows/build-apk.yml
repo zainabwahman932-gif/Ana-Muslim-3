@@ -22,7 +22,10 @@ jobs:
           cp project/build.gradle .
           cp project/settings.gradle .
           cp project/gradle.properties .
-
+      - name: Fix AndroidX dependency
+        run: |
+          sed -i "/dependencies {/a\\    implementation 'androidx.core:core:1.15.0'" app/build.gradle
+          sed -i '/^package /a import androidx.core.app.ActivityCompat;' app/src/main/java/com/chatgpt/anamuslim/MainActivity.java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
